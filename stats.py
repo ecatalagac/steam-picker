@@ -1,4 +1,5 @@
 import glob
+from datetime import datetime
 
 games = []
 
@@ -20,7 +21,11 @@ for path in glob.glob(r"C:\Program Files (x86)\Steam\steamapps\appmanifest_*.acf
         game = {"name": name, "lastPlayed": lastPlayed}
         games.append(game)
 games.sort(key=get_play)
-if games[0]["lastPlayed"] == 0:
-    print(f"You've never played {games[0]['name']} or you've just reinstalled it")
-else:
-    print(f"You've played {games[0]['name']} the least")
+
+for game in games:
+    print(game['name'], end=" | ")
+    if game['lastPlayed'] != 0:
+        print(datetime.fromtimestamp(game['lastPlayed']).strftime("%d %B %Y"))
+    else:
+        print("No data")
+
